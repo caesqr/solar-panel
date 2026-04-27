@@ -198,7 +198,7 @@ int main(void)
 				altime -= 100;
 			}
 			altitude(0);
-			HAL_Delay(2000);
+			HAL_Delay(4000);
 
 			if (alreverse <= 0) break;
 			current1 = current();
