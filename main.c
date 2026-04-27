@@ -73,7 +73,7 @@ int current(void) { // fetches the current from the INA237
 }
 
 void azimuth(int direction) { // control azimuth angle with 1, 0 or -1. "1" is tested to be clockwisre and "-1", counterclockwise
-	__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, direction ? 15 : 0); // __HAL_TIM_SET_COMPARE function to set the duty cycle of the timer - p.522 HAL
+	__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, direction ? 15 : 0); // __HAL_TIM_SET_COMPARE function to set the duty cycle of the timer to 15%, meaning the time is at 3.3V 15% of the time, and at 0V for the rest of the time. In STM32CubeMX, the timer is configured to be at 100 hertz - p.522 HAL
 	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, (direction == 1) ? GPIO_PIN_SET : GPIO_PIN_RESET); // HAL_GPIO_WritePin function to set the pin (3.3V) or to reset it (0V) - p.227 HAL
 	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, (direction == -1) ? GPIO_PIN_SET : GPIO_PIN_RESET);
 }
